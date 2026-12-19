@@ -1,0 +1,29 @@
+{
+  "task": "pull_tray",
+  "tool_family": "hook",
+  "sim_version": "tray-v1",
+  "rules": [
+    {
+      "id": "engage",
+      "kind": "interaction",
+      "when": {"lip_accessible": true},
+      "behavior": "hook_behind_lip",
+      "effect": "tray_follows",
+      "guidance": "Place the hook behind the tray lip before pulling along the rail.",
+      "expected_effect": "The tray starts moving with the hook.",
+      "failure_hint": "If the tray stays still, check engagement and tool slip.",
+      "depends_on": ["hook_tip", "tray_lip", "rail"]
+    },
+    {
+      "id": "rear_grasp",
+      "kind": "grasp",
+      "when": {"lip_accessible": true},
+      "behavior": "held_at_rear",
+      "effect": "tray_follows",
+      "guidance": "Grip the rear of the handle.",
+      "expected_effect": "The tray starts moving with the hook.",
+      "failure_hint": "Check whether the tool is secure.",
+      "depends_on": ["handle"]
+    }
+  ]
+}

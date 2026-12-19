@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolmemory"
+version = "0.1.0"
+description = "Evidence-based transfer of tool-use guidance from simulation to robot agents"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+toolmemory = "toolmemory.cli:main"
+
+[tool.setuptools]
+packages = ["toolmemory"]
